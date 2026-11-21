@@ -26,8 +26,8 @@
   <main class="container">
     <section class="card account-card">
       <h1>Sign Up</h1>
-      <p class="note">This page is a demonstration of the account form.</p>
-      <form class="account-form" id="signup-form" method="post">
+      <p class="note">This demo checks your details in the browser.</p>
+      <form class="account-form" id="signup-form" method="post" novalidate>
         <label for="signup-name">Full name</label>
         <input id="signup-name" name="fullName" type="text" autocomplete="name" required>
         <label for="signup-email">Email address</label>
@@ -38,7 +38,7 @@
                minlength="8" autocomplete="new-password" required>
         <label for="signup-confirm">Confirm password</label>
         <input id="signup-confirm" name="confirmPassword" type="password"
-               autocomplete="new-password" minlength="8" required>
+               autocomplete="new-password" required>
         <button type="submit">Sign Up</button>
         <p class="form-status" role="status"></p>
       </form>

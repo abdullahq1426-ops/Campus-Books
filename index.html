@@ -29,89 +29,103 @@
   <main class="container">
     <article class="card intro">
       <h1>Welcome to <span style="color: #246551;">Campus Books</span></h1>
-      <p>Campus Books brings used textbook listings into one place.
-         Students can find books for their courses and compare prices.</p>
+      <p>Find used textbooks from other students and compare prices before buying.</p>
       <ul>
-        <li>Find a book for your course.</li>
-        <li>Check its price and condition.</li>
-        <li>Give a used textbook another semester.</li>
+        <li>Search for books by course.</li>
+        <li>Check the price and condition of each copy.</li>
+        <li>Make a short reading list.</li>
       </ul>
-      <a class="button" href="#catalog">View the books</a>
+      <a class="button" href="#catalog">Browse books</a>
     </article>
 
     <section id="catalog">
       <h2>Book catalogue</h2>
-      <p id="catalog-note">Browse the sample books below.</p>
-      <div class="card table-scroll">
-        <table id="book-table">
-          <caption>Sample used books</caption>
-          <thead>
-            <tr><th scope="col">Title</th><th scope="col">Course</th>
-              <th scope="col">Condition</th><th scope="col">Price</th></tr>
-          </thead>
-          <tbody>
-              <tr>
-                <th scope="row">
-                  <div class="book-title">
-                    <img src="assets/web-design.svg" width="44" height="58"
-                         alt="Cover of Web Design Basics">
-                    <span>Web Design Basics</span>
-                  </div>
-                </th>
-                <td>CPIS 358</td><td>Like new</td><td>45 SAR</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <div class="book-title">
-                    <img src="assets/html-css.svg" width="44" height="58"
-                         alt="Cover of HTML &amp; CSS Essentials">
-                    <span>HTML &amp; CSS Essentials</span>
-                  </div>
-                </th>
-                <td>CPIS 358</td><td>Good</td><td>35 SAR</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <div class="book-title">
-                    <img src="assets/java-programming.svg" width="44" height="58"
-                         alt="Cover of Java Programming">
-                    <span>Java Programming</span>
-                  </div>
-                </th>
-                <td>CPCS 203</td><td>Good</td><td>55 SAR</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <div class="book-title">
-                    <img src="assets/database.svg" width="44" height="58"
-                         alt="Cover of Database Essentials">
-                    <span>Database Essentials</span>
-                  </div>
-                </th>
-                <td>Database Systems</td><td>Like new</td><td>50 SAR</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <div class="book-title">
-                    <img src="assets/systems-analysis.svg" width="44" height="58"
-                         alt="Cover of Systems Analysis">
-                    <span>Systems Analysis</span>
-                  </div>
-                </th>
-                <td>CPIS 351</td><td>Fair</td><td>30 SAR</td>
-              </tr>
-          </tbody>
-        </table>
+      <p>Choose a title in the table to see the cover and description.</p>
+      <div class="book-layout">
+        <div class="card catalogue">
+          <form id="catalog-filters" class="filters" role="search">
+            <label for="book-search">Search
+              <input type="search" id="book-search" placeholder="Book title or course">
+            </label>
+            <label for="course-filter">Course
+              <select id="course-filter">
+                <option value="">All courses</option>
+                <option>CPIS 358</option>
+                <option>CPCS 203</option>
+                <option>Database Systems</option>
+                <option>CPIS 351</option>
+              </select>
+            </label>
+            <button type="button" id="reset-filters">Clear</button>
+          </form>
+          <p id="result-count" role="status">5 books found.</p>
+          <div class="table-scroll">
+            <table>
+              <caption>Sample used books</caption>
+              <thead>
+                <tr><th scope="col">Title</th><th scope="col">Course</th>
+                  <th scope="col">Condition</th><th scope="col">Price</th></tr>
+              </thead>
+              <tbody>
+                <tr class="book-row">
+                  <th scope="row"><button type="button" class="book-choice"
+                    data-cover="assets/web-design.svg" data-accent="#236351"
+                    data-summary="A practical introduction to layouts, page structure, and responsive design.">Web Design Basics</button></th>
+                  <td>CPIS 358</td><td>Like new</td><td>45 SAR</td>
+                </tr>
+                <tr class="book-row">
+                  <th scope="row"><button type="button" class="book-choice"
+                    data-cover="assets/html-css.svg" data-accent="#9c662d"
+                    data-summary="Examples of forms, tables, and style rules for your first web project.">HTML &amp; CSS Essentials</button></th>
+                  <td>CPIS 358</td><td>Good</td><td>35 SAR</td>
+                </tr>
+                <tr class="book-row">
+                  <th scope="row"><button type="button" class="book-choice"
+                    data-cover="assets/java-programming.svg" data-accent="#974933"
+                    data-summary="Worked examples for classes, objects, arrays, and methods in Java.">Java Programming</button></th>
+                  <td>CPCS 203</td><td>Good</td><td>55 SAR</td>
+                </tr>
+                <tr class="book-row">
+                  <th scope="row"><button type="button" class="book-choice"
+                    data-cover="assets/database.svg" data-accent="#355982"
+                    data-summary="A beginner-friendly guide to relational tables, keys, and SQL queries.">Database Essentials</button></th>
+                  <td>Database Systems</td><td>Like new</td><td>50 SAR</td>
+                </tr>
+                <tr class="book-row">
+                  <th scope="row"><button type="button" class="book-choice"
+                    data-cover="assets/systems-analysis.svg" data-accent="#675478"
+                    data-summary="A reference for requirements, use cases, and design diagrams.">Systems Analysis</button></th>
+                  <td>CPIS 351</td><td>Fair</td><td>30 SAR</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <article class="card preview" id="book-preview">
+          <h3 id="preview-title">Web Design Basics</h3>
+          <img id="preview-cover" src="assets/web-design.svg" alt="Cover of Web Design Basics"
+               width="100" height="132">
+          <p id="preview-description">A practical introduction to layouts, page structure, and responsive design.</p>
+          <p><span id="preview-course">CPIS 358</span> &middot;
+             <span id="preview-condition">Like new</span></p>
+          <p><strong id="preview-price">45 SAR</strong></p>
+          <button type="button" id="save-book">Add to reading list</button>
+        </article>
       </div>
+    </section>
+
+    <section class="card" id="reading-section">
+      <h2>Reading list</h2>
+      <p id="reading-empty">Choose a book and add it to your list.</p>
+      <ul id="reading-list"></ul>
     </section>
   </main>
   <footer>
     <p>Campus Books &middot; <span id="site-year">2026</span></p>
   </footer>
   <script>
-    const books = document.querySelectorAll("#book-table tbody tr");
-    document.getElementById("catalog-note").textContent =
-      "The sample catalogue contains " + books.length + " books.";
+    document.getElementById("site-year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

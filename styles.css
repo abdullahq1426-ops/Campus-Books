@@ -1,13 +1,16 @@
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: #f7f6ef;
   color: #25362c;
   font: 16px/1.55 Arial, sans-serif;
 }
+
 .container { width: 92%; max-width: 1050px; margin: auto; }
 main { padding: 24px 0; }
-h1, h2 { margin: 0 0 12px; font-family: Georgia, serif; }
+h1, h2, h3 { margin: 0 0 12px; font-family: Georgia, serif; }
 p { margin: 0 0 12px; }
 section[id] { scroll-margin-top: 125px; }
 a { color: #245b47; }
@@ -19,12 +22,14 @@ a { color: #245b47; }
   background: #fffef9;
   border-bottom: 1px solid #d4dcd2;
 }
+
 .header-content, .menu {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
+
 .header-content { justify-content: space-between; padding: 10px 0; }
 .logo { display: block; width: 220px; height: 42px; }
 .menu a { padding: 6px 10px; border-radius: 5px; text-decoration: none; }
@@ -38,6 +43,7 @@ a { color: #245b47; }
   background: #fffefb;
   box-shadow: 0 4px 12px #26382a12;
 }
+
 .button, button {
   display: inline-block;
   padding: 7px 12px;
@@ -48,35 +54,64 @@ a { color: #245b47; }
   font: inherit;
   cursor: pointer;
 }
+
 a.button { text-decoration: none; }
 .button:hover, button:hover { background: #194532; }
-:focus-visible { outline: 2px solid #b87926; outline-offset: 2px; }
+button:disabled { opacity: .65; cursor: default; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #b87926;
+  outline-offset: 2px;
+}
 
-.table-scroll { overflow-x: auto; }
-table { width: 100%; min-width: 580px; border-collapse: collapse; }
-caption { padding: 6px 0; text-align: left; }
-th, td { padding: 10px; border-bottom: 1px solid #d4dcd2; text-align: left; }
-thead { background: #ebf0e9; }
-td:last-child { white-space: nowrap; }
-.book-title { display: flex; gap: 12px; align-items: center; }
-.book-title img { border-radius: 3px; }
-
-.account-card { max-width: 440px; margin: 12px auto; }
+/* Catalogue and book preview */
+.book-layout { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.catalogue { flex: 2 1 480px; min-width: 0; }
+.preview { flex: 1 1 220px; border-width: 2px; }
+.preview img { display: block; margin: 0 0 12px; border-radius: 4px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.filters label { flex: 1 1 145px; }
 label { display: block; font-weight: bold; }
-input {
+input, select {
   display: block;
   width: 100%;
-  margin: 4px 0 12px;
+  margin-top: 4px;
   padding: 7px;
   border: 1px solid #a9b8ad;
   border-radius: 4px;
   background: white;
   font: inherit;
 }
-.account-form button { width: 100%; margin-bottom: 12px; }
-p.note { color: #526258; }
-.form-status { color: #245b47; }
+#result-count { margin: 12px 0 6px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; min-width: 420px; border-collapse: collapse; }
+caption { padding: 6px 0; text-align: left; }
+th, td { padding: 8px; border-bottom: 1px solid #d4dcd2; text-align: left; }
+thead { background: #ebf0e9; }
+td:last-child { white-space: nowrap; }
+.book-choice {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #245b47;
+  text-align: left;
+  text-decoration: underline;
+}
+.book-choice:hover { background: transparent; color: #163a2c; }
+.selected-book { background: #eaf2e9; }
+#reading-list li { margin: 7px 0; }
+#reading-list button { margin-left: 8px; padding: 3px 8px; font-size: .85rem; }
+
+/* Account forms */
+.account-card { max-width: 440px; margin: 12px auto; }
+.account-form input { margin-bottom: 12px; }
+.account-form button[type="submit"] { width: 100%; margin-bottom: 12px; }
+.note { color: #526258; }
+input[aria-invalid="true"] { border-color: #a4322a; background: #fff5f3; }
+.form-status { padding: 8px; border-radius: 4px; }
 .form-status:empty { display: none; }
+.error { color: #8c2b23; background: #fff0ee; }
+.success { color: #235438; background: #e8f2e7; }
+
 footer { padding: 12px; text-align: center; border-top: 1px solid #d4dcd2; }
 footer p { margin: 0; }
 
