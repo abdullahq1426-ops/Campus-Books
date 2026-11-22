@@ -54,7 +54,6 @@ function addBook() {
   if (!selectedBook) return;
 
   const list = document.getElementById("reading-list");
-  const emptyMessage = document.getElementById("reading-empty");
   const title = selectedBook.textContent.trim();
 
   for (const item of list.children) {
@@ -63,19 +62,42 @@ function addBook() {
 
   const item = document.createElement("li");
   item.setAttribute("data-title", title);
-  item.textContent = title;
+  item.dataset.price = parseFloat(selectedBook.closest("tr").cells[3].textContent);
+  item.textContent = title + " - " + item.dataset.price + " SAR";
 
   const remove = document.createElement("button");
   remove.type = "button";
   remove.textContent = "Remove";
+  remove.setAttribute("aria-label", "Remove " + title);
   remove.addEventListener("click", function () {
     item.remove();
-    emptyMessage.hidden = list.children.length > 0;
+    updateReadingList();
   });
 
   item.append(remove);
   list.append(item);
-  emptyMessage.hidden = true;
+  updateReadingList();
+}
+
+function updateReadingList() {
+  const list = document.getElementById("reading-list");
+  const count = list.children.length;
+  let total = 0;
+
+  for (const item of list.children) {
+    total += Number(item.dataset.price);
+  }
+
+  const label = count === 1 ? " book selected." : " books selected.";
+  document.getElementById("reading-summary").textContent =
+    count + label + " Total: " + total + " SAR.";
+  document.getElementById("reading-empty").hidden = count > 0;
+  document.getElementById("clear-reading-list").disabled = count === 0;
+}
+
+function clearReadingList() {
+  document.getElementById("reading-list").textContent = "";
+  updateReadingList();
 }
 
 function checkForm(event) {
@@ -135,7 +157,9 @@ if (searchBox) {
     filterBooks();
   });
   document.getElementById("save-book").addEventListener("click", addBook);
+  document.getElementById("clear-reading-list").addEventListener("click", clearReadingList);
   filterBooks();
+  updateReadingList();
 }
 
 for (const form of document.querySelectorAll(".account-form")) {
