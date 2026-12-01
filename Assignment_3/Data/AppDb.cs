@@ -42,13 +42,16 @@ public class AppDb
         };
     }
 
-    public List<Book> GetBooks(int ownerId = 0, string? search = null)
+    public List<Book> GetBooks(int ownerId = 0, string? search = null, string? sort = null)
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
         command.CommandText = @"SELECT Id, OwnerId, Title, Course, Condition, PriceHalalas, Cover
             FROM Books WHERE ($owner = 0 OR OwnerId = $owner)
-            AND (Title LIKE $search OR Course LIKE $search) ORDER BY Id";
+            AND (Title LIKE $search OR Course LIKE $search)";
+        if (sort == "price-low") command.CommandText += " ORDER BY PriceHalalas, Id";
+        else if (sort == "price-high") command.CommandText += " ORDER BY PriceHalalas DESC, Id";
+        else command.CommandText += " ORDER BY Id";
         command.Parameters.AddWithValue("$owner", ownerId);
         command.Parameters.AddWithValue("$search", "%" + (search ?? "").Trim() + "%");
         using var rows = command.ExecuteReader();
