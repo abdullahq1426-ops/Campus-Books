@@ -8,6 +8,12 @@
   <form method="get" class="manage-tools" role="search">
     <label for="my-search">Search my books</label>
     <input id="my-search" asp-for="Search" placeholder="Title or course">
+    <label asp-for="Sort">Order</label>
+    <select asp-for="Sort" class="sort-choice">
+      <option value="">Added first</option>
+      <option value="price-low">Lowest price</option>
+      <option value="price-high">Highest price</option>
+    </select>
     <button type="submit">Search</button>
     <a asp-page="/MyBooks">Show all</a>
   </form>

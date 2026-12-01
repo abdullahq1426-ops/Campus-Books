@@ -12,11 +12,12 @@ public class MyBooksModel : PageModel
 {
     private readonly AppDb db;
     [BindProperty(SupportsGet = true)] public string? Search { get; set; }
+    [BindProperty(SupportsGet = true)] public string? Sort { get; set; }
     public List<Book> Books { get; set; } = new();
     private int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     public MyBooksModel(AppDb db) { this.db = db; }
 
-    public void OnGet() { Books = db.GetBooks(UserId, Search); }
+    public void OnGet() { Books = db.GetBooks(UserId, Search, Sort); }
 
     public IActionResult OnPostDelete(int id)
     {
