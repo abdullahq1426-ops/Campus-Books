@@ -1,0 +1,18 @@
+@page
+@model LoginModel
+@{ ViewData["Title"] = "Log In"; }
+<section class="card account-card">
+  <h1>Log In</h1>
+  <p>Log in to add and manage your book listings.</p>
+  <form method="post" class="account-form" id="login-form" novalidate>
+    <div asp-validation-summary="All" class="error" role="alert"></div>
+    <label asp-for="Email">Email address</label>
+    <input asp-for="Email" type="email" autocomplete="username" required>
+    <label asp-for="Password">Password (at least 8 characters)</label>
+    <input asp-for="Password" type="password" autocomplete="current-password" minlength="8" required>
+    <label class="check-label"><input asp-for="RememberEmail"> Remember my email</label>
+    <button type="submit">Log In</button>
+    <p class="form-status" role="status"></p>
+  </form>
+  <p>New here? <a asp-page="/Signup">Sign up</a>.</p>
+</section>

@@ -1,0 +1,25 @@
+@page "{id:int?}"
+@model EditBookModel
+@{ ViewData["Title"] = Model.Id.HasValue ? "Edit Book" : "Add Book"; }
+<section class="card book-form">
+  <h1>@ViewData["Title"]</h1>
+  <form method="post">
+    <div asp-validation-summary="All" class="error" role="alert"></div>
+    <label asp-for="Book.Title">Book title</label>
+    <input asp-for="Book.Title" maxlength="100" required>
+    <label asp-for="Book.Course">Course</label>
+    <input asp-for="Book.Course" maxlength="50" required>
+    <label asp-for="Book.Condition">Condition</label>
+    <select asp-for="Book.Condition"><option>Like new</option><option>Good</option><option>Fair</option></select>
+    <label asp-for="Book.Price">Price in SAR</label>
+    <input asp-for="Book.Price" type="number" min="0.01" max="10000" step="0.01" required>
+    <label asp-for="Book.Cover">Cover</label>
+    <select asp-for="Book.Cover">
+      <option value="web-design">Web design</option><option value="html-css">HTML and CSS</option>
+      <option value="java-programming">Java</option><option value="database">Database</option>
+      <option value="systems-analysis">Systems analysis</option>
+    </select>
+    <p class="note">Choose one of the sample cover images.</p>
+    <button type="submit">Save book</button> <a asp-page="/MyBooks">Cancel</a>
+  </form>
+</section>

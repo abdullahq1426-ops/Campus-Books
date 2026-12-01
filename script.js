@@ -63,7 +63,7 @@ function addBook() {
   const item = document.createElement("li");
   item.setAttribute("data-title", title);
   item.dataset.price = parseFloat(selectedBook.closest("tr").cells[3].textContent);
-  item.textContent = title + " - " + item.dataset.price + " SAR";
+  item.textContent = title + " - " + Number(item.dataset.price).toFixed(2) + " SAR";
 
   const remove = document.createElement("button");
   remove.type = "button";
@@ -85,12 +85,12 @@ function updateReadingList() {
   let total = 0;
 
   for (const item of list.children) {
-    total += Number(item.dataset.price);
+    total += Math.round(Number(item.dataset.price) * 100);
   }
 
   const label = count === 1 ? " book selected." : " books selected.";
   document.getElementById("reading-summary").textContent =
-    count + label + " Total: " + total + " SAR.";
+    count + label + " Total: " + (total / 100).toFixed(2) + " SAR.";
   document.getElementById("reading-empty").hidden = count > 0;
   document.getElementById("clear-reading-list").disabled = count === 0;
 }
@@ -101,12 +101,11 @@ function clearReadingList() {
 }
 
 function checkForm(event) {
-  event.preventDefault();
   const form = event.target;
-  const name = form.elements.namedItem("fullName");
-  const email = form.elements.namedItem("email");
-  const password = form.elements.namedItem("password");
-  const confirm = form.elements.namedItem("confirmPassword");
+  const name = form.elements.namedItem("FullName");
+  const email = form.elements.namedItem("Email");
+  const password = form.elements.namedItem("Password");
+  const confirm = form.elements.namedItem("ConfirmPassword");
   const feedback = form.querySelector(".form-status");
   let field = null;
   let message = "";
@@ -130,14 +129,11 @@ function checkForm(event) {
   }
 
   if (field) {
+    event.preventDefault();
     field.setAttribute("aria-invalid", "true");
     field.focus();
     feedback.className = "form-status error";
     feedback.textContent = message;
-  } else {
-    feedback.className = "form-status success";
-    feedback.textContent = "The form passed validation.";
-    form.reset();
   }
 }
 

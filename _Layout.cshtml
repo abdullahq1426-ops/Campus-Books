@@ -1,0 +1,48 @@
+@{
+    string currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@ViewData["Title"] | Campus Books</title>
+  <link rel="stylesheet" href="~/styles.css">
+  <script src="~/script.js" defer></script>
+  @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <img src="~/assets/campus-books.svg" class="logo" width="220" height="42"
+           usemap="#campus-map" alt="Campus Books">
+      <map name="campus-map" id="campus-map">
+        <area shape="rect" coords="0,0,220,42" href="@Url.Page("/About")" alt="About Campus Books">
+      </map>
+      <nav class="menu" aria-label="Main navigation">
+        <a asp-page="/Index" aria-current="@(currentPage == "/Index" ? "page" : null)">Home</a>
+        <a asp-page="/About" aria-current="@(currentPage == "/About" ? "page" : null)">About Us</a>
+        <a asp-page="/MyBooks" aria-current="@(currentPage == "/MyBooks" ? "page" : null)">My Books</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+          <form method="post" asp-page="/Logout"><button type="submit">Log Out</button></form>
+        }
+        else
+        {
+          <a asp-page="/Login" aria-current="@(currentPage == "/Login" ? "page" : null)">Log In</a>
+          <a asp-page="/Signup" aria-current="@(currentPage == "/Signup" ? "page" : null)">Sign Up</a>
+        }
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    @if (TempData["Message"] is string message)
+    {
+      <p class="form-status success" role="status">@message</p>
+    }
+    @RenderBody()
+  </main>
+  <footer><p>Campus Books &middot; <span id="site-year">@DateTime.Now.Year</span></p></footer>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
