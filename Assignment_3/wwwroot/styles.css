@@ -1,0 +1,137 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: #f7f6ef;
+  color: #25362c;
+  font: 16px/1.55 Arial, sans-serif;
+}
+
+.container { width: 92%; max-width: 1050px; margin: auto; }
+main { padding: 24px 0; }
+h1, h2, h3 { margin: 0 0 12px; font-family: Georgia, serif; }
+p { margin: 0 0 12px; }
+section[id] { scroll-margin-top: 125px; }
+a { color: #245b47; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #fffef9;
+  border-bottom: 1px solid #d4dcd2;
+}
+
+.header-content, .menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header-content { justify-content: space-between; padding: 10px 0; }
+.logo { display: block; width: 220px; height: 42px; }
+.menu a { padding: 6px 10px; border-radius: 5px; text-decoration: none; }
+.menu a:hover, .menu a[aria-current="page"] { background: #e5eee4; }
+
+.card {
+  padding: 18px;
+  margin-bottom: 18px;
+  border: 1px solid #d4dcd2;
+  border-radius: 8px;
+  background: #fffefb;
+  box-shadow: 0 4px 12px #26382a12;
+}
+
+.button, button {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid #245b47;
+  border-radius: 5px;
+  background: #245b47;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+a.button { text-decoration: none; }
+.button:hover, button:hover { background: #194532; }
+button:disabled { opacity: .65; cursor: default; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #b87926;
+  outline-offset: 2px;
+}
+
+/* Catalogue and book preview */
+.book-layout { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.catalogue { flex: 2 1 480px; min-width: 0; }
+.preview { flex: 1 1 220px; border-width: 2px; }
+.preview img { display: block; margin: 0 0 12px; border-radius: 4px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.filters label { flex: 1 1 145px; }
+label { display: block; font-weight: bold; }
+input, select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px;
+  border: 1px solid #a9b8ad;
+  border-radius: 4px;
+  background: white;
+  font: inherit;
+}
+#result-count { margin: 12px 0 6px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; min-width: 420px; border-collapse: collapse; }
+caption { padding: 6px 0; text-align: left; }
+th, td { padding: 8px; border-bottom: 1px solid #d4dcd2; text-align: left; }
+thead { background: #ebf0e9; }
+td:last-child { white-space: nowrap; }
+.book-choice {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #245b47;
+  text-align: left;
+  text-decoration: underline;
+}
+.book-choice:hover { background: transparent; color: #163a2c; }
+.selected-book { background: #eaf2e9; }
+#reading-list li { margin: 7px 0; }
+#reading-list button { margin-left: 8px; padding: 3px 8px; font-size: .85rem; }
+
+/* Account forms */
+.account-card { max-width: 440px; margin: 12px auto; }
+.account-form input { margin-bottom: 12px; }
+.account-form button[type="submit"] { width: 100%; margin-bottom: 12px; }
+.note { color: #526258; }
+input[aria-invalid="true"] { border-color: #a4322a; background: #fff5f3; }
+.form-status { padding: 8px; border-radius: 4px; }
+.form-status:empty { display: none; }
+.error { color: #8c2b23; background: #fff0ee; }
+.success { color: #235438; background: #e8f2e7; }
+
+footer { padding: 12px; text-align: center; border-top: 1px solid #d4dcd2; }
+footer p { margin: 0; }
+
+@media (max-width: 550px) {
+  .header-content { align-items: flex-start; flex-direction: column; }
+  .menu a { padding: 5px 7px; }
+  .card { padding: 12px; }
+}
+
+/* Book management */
+.manage-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0; }
+.manage-tools input, .manage-tools select { width: auto; flex: 1 1 180px; }
+.book-form { max-width: 620px; margin: auto; }
+.book-form input, .book-form select { margin-bottom: 12px; }
+.actions { display: flex; align-items: center; gap: 12px; }
+.actions form, .menu form { margin: 0; }
+.actions button, .menu button { padding: 5px 9px; font-size: 14px; }
+.danger { background: #8c2b23; border-color: #8c2b23; }
+.check-label { display: flex; align-items: center; gap: 8px; margin: 8px 0 14px; font-weight: normal; }
+.check-label input { width: auto; margin: 0; }
+.validation-summary-valid { display: none; }
+.validation-summary-errors { padding: 10px; margin-bottom: 12px; border-radius: 4px; }
+.validation-summary-errors ul { margin: 0; padding-left: 20px; }

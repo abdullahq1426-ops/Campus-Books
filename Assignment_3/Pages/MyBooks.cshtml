@@ -1,0 +1,43 @@
+@page
+@model MyBooksModel
+@{ ViewData["Title"] = "My Books"; }
+<section class="card">
+  <h1>My Books</h1>
+  <p>Welcome, @User.Identity?.Name. You can edit or remove the listings you added.</p>
+  <a class="button" asp-page="/EditBook">Add a book</a>
+  <form method="get" class="manage-tools" role="search">
+    <label for="my-search">Search my books</label>
+    <input id="my-search" asp-for="Search" placeholder="Title or course">
+    <button type="submit">Search</button>
+    <a asp-page="/MyBooks">Show all</a>
+  </form>
+  <p role="status">@Model.Books.Count listing(s) found.</p>
+  @if (Model.Books.Count == 0)
+  {
+    <p>No matching listings. Add a book or change the search.</p>
+  }
+  else
+  {
+    <div class="table-scroll">
+      <table>
+        <caption>Your book listings</caption>
+        <thead><tr><th>Title</th><th>Course</th><th>Condition</th><th>Price</th><th>Actions</th></tr></thead>
+        <tbody>
+          @foreach (var book in Model.Books)
+          {
+            <tr>
+              <th scope="row">@book.Title</th><td>@book.Course</td><td>@book.Condition</td>
+              <td>@book.Price.ToString("0.00", CultureInfo.InvariantCulture) SAR</td>
+              <td><div class="actions">
+                <a asp-page="/EditBook" asp-route-id="@book.Id">Edit</a>
+                <form method="post" asp-page-handler="Delete" asp-route-id="@book.Id">
+                  <button type="submit" class="danger" onclick="return confirm('Delete this book?');">Delete</button>
+                </form>
+              </div></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

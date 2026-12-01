@@ -1,0 +1,21 @@
+@page
+@model SignupModel
+@{ ViewData["Title"] = "Sign Up"; }
+<section class="card account-card">
+  <h1>Sign Up</h1>
+  <p>Create an account to list your used textbooks.</p>
+  <form method="post" class="account-form" id="signup-form" novalidate>
+    <div asp-validation-summary="All" class="error" role="alert"></div>
+    <label asp-for="FullName">Full name</label>
+    <input asp-for="FullName" autocomplete="name" maxlength="80" required>
+    <label asp-for="Email">Email address</label>
+    <input asp-for="Email" type="email" autocomplete="email" maxlength="254" required>
+    <label asp-for="Password">Password (at least 8 characters)</label>
+    <input asp-for="Password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+    <label asp-for="ConfirmPassword">Confirm password</label>
+    <input asp-for="ConfirmPassword" type="password" maxlength="128" autocomplete="new-password" required>
+    <button type="submit">Sign Up</button>
+    <p class="form-status" role="status"></p>
+  </form>
+  <p>Already have an account? <a asp-page="/Login">Log in</a>.</p>
+</section>
